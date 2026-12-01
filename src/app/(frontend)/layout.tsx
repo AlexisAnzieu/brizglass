@@ -27,6 +27,11 @@ export default async function RootLayout(props: { children: React.ReactNode }) {
 			</head>
 			<body>
 				<main>{children}</main>
+				<footer className="site-footer">
+					<a href="https://www.h2t.club" target="_blank" rel="noopener">
+						Initiative h2t.club
+					</a>
+				</footer>
 				<Analytics />
 			</body>
 		</html>

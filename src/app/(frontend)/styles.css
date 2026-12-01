@@ -226,6 +226,21 @@ svg {
 	}
 }
 
+.site-footer {
+	padding: 24px 20px;
+	text-align: center;
+	font-size: 14px;
+}
+
+.site-footer a {
+	color: var(--color-text-muted);
+	text-decoration: underline;
+}
+
+.site-footer a:hover {
+	color: var(--color-text);
+}
+
 /* Brizglass Game Styles */
 
 .home-container,
