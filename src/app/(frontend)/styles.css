@@ -227,14 +227,21 @@ svg {
 }
 
 .site-footer {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 16px;
 	padding: 24px 20px;
-	text-align: center;
 	font-size: 14px;
 }
 
 .site-footer a {
 	color: var(--color-text-muted);
 	text-decoration: underline;
+}
+
+.site-footer svg {
+	display: block;
 }
 
 .site-footer a:hover {

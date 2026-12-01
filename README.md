@@ -1,78 +1,71 @@
-# Payload Blank Template
+<div align="center">
 
-This template comes configured with the bare minimum to get started on anything you need.
+# 🧊 Brizglass
 
-## Quick start
+**Un jeu de devinettes pour apprendre à se connaître, en équipe ou entre amis.**
 
-This template can be deployed directly from our Cloud hosting and it will setup MongoDB and cloud S3 object storage for media.
+[**brizglass.h2t.club**](https://brizglass.h2t.club) · Initiative [h2t.club](https://www.h2t.club)
 
-## Quick Start - local setup
+<img src="docs/screenshot.jpg" alt="Page d'accueil de Brizglass : créer ou rejoindre une partie" width="820">
 
-To spin up this template locally, follow these steps:
+</div>
 
-### Clone
+## Comment on joue
 
-After you click the `Deploy` button above, you'll want to have standalone copy of this repo on your machine. If you've already cloned this repo, skip to [Development](#development).
+1. **Créer une partie** et partager le code ou le QR code.
+2. **Écrire trois affirmations** sur soi : deux mensonges et une vérité.
+3. **Deviner l'auteur** de chaque série d'affirmations.
+4. **Trouver la vérité** parmi les trois.
+5. **Marquer des points** en devinant juste ou en piégeant les autres.
 
-### Development
+Le déroulement complet, les points et l'API sont décrits dans [docs/ICEBREAKER.md](docs/ICEBREAKER.md).
 
-1. First [clone the repo](#clone) if you have not done so already
-2. `cd my-project && cp .env.example .env` to copy the example environment variables. You'll need to add the `MONGODB_URL` from your Cloud project to your `.env` if you want to use S3 storage and the MongoDB database that was created for you.
+## Démarrer
 
-3. `pnpm install && pnpm dev:all` to install dependencies and start both the Next.js dev server and PartyKit server
-4. open `http://localhost:3000` to open the app in your browser
+Il faut Node.js 24, pnpm 10 et une base MongoDB.
 
-Alternatively, you can run the servers separately:
-- `pnpm dev` - runs the Next.js dev server only
-- `pnpm party:dev` - runs the PartyKit server for real-time updates
+```bash
+git clone https://github.com/AlexisAnzieu/brizglass.git
+cd brizglass
+pnpm install
+cp .env.example .env   # à compléter
+pnpm dev:all           # site et serveur temps réel
+```
 
-That's it! Changes made in `./src` will be reflected in your app. Follow the on-screen instructions to login and create your first admin user. Then check out [Production](#production) once you're ready to build and serve your app, and [Deployment](#deployment) when you're ready to go live.
+Le site tourne sur <http://localhost:3000> et l'administration Payload sur <http://localhost:3000/admin>.
 
-### PartyKit Deployment
+| Variable | Rôle |
+| --- | --- |
+| `DATABASE_URI` | Connexion MongoDB |
+| `PAYLOAD_SECRET` | Clé secrète de Payload |
+| `NEXT_PUBLIC_PARTYKIT_HOST` | Serveur temps réel, `localhost:1999` en local |
+| `BLOB_READ_WRITE_TOKEN` | Stockage des médias (Vercel Blob) |
 
-To deploy PartyKit for production real-time features:
+## Commandes
 
-1. Run `pnpm party:deploy` to deploy your PartyKit server
-2. Update `NEXT_PUBLIC_PARTYKIT_HOST` in your production environment with your PartyKit URL (e.g., `brizglass.username.partykit.dev`)
+| Commande | Effet |
+| --- | --- |
+| `pnpm dev:all` | Next.js et PartyKit ensemble |
+| `pnpm lint` | Vérification Biome |
+| `pnpm test:int` / `pnpm test:e2e` | Tests Vitest et Playwright |
+| `pnpm generate:types` | Types Payload, après un changement de collection |
+| `pnpm party:deploy` | Déploiement du serveur temps réel |
 
-#### Docker (Optional)
+## Organisation
 
-If you prefer to use Docker for local development instead of a local MongoDB instance, the provided docker-compose.yml file can be used.
+```text
+src/app/(frontend)/  Accueil, inscription, jeu, écran de l'animateur
+src/app/api/game/    API du jeu
+src/app/(payload)/   Administration Payload
+src/collections/     Parties, joueurs, affirmations, votes
+party/               Serveur temps réel
+docs/                Règles détaillées
+```
 
-To do so, follow these steps:
+## Sous le capot
 
-- Modify the `MONGODB_URL` in your `.env` file to `mongodb://127.0.0.1/<dbname>`
-- Modify the `docker-compose.yml` file's `MONGODB_URL` to match the above `<dbname>`
-- Run `docker-compose up` to start the database, optionally pass `-d` to run in the background.
+Next.js 15, React 19, Payload CMS 3, MongoDB, PartyKit, Vercel.
 
-## How it works
+## Contribuer
 
-The Payload config is tailored specifically to the needs of most websites. It is pre-configured in the following ways:
-
-### Collections
-
-See the [Collections](https://payloadcms.com/docs/configuration/collections) docs for details on how to extend this functionality.
-
-- #### Users (Authentication)
-
-  Users are auth-enabled collections that have access to the admin panel.
-
-  For additional help, see the official [Auth Example](https://github.com/payloadcms/payload/tree/main/examples/auth) or the [Authentication](https://payloadcms.com/docs/authentication/overview#authentication-overview) docs.
-
-- #### Media
-
-  This is the uploads enabled collection. It features pre-configured sizes, focal point and manual resizing to help you manage your pictures.
-
-### Docker
-
-Alternatively, you can use [Docker](https://www.docker.com) to spin up this template locally. To do so, follow these steps:
-
-1. Follow [steps 1 and 2 from above](#development), the docker-compose file will automatically use the `.env` file in your project root
-1. Next run `docker-compose up`
-1. Follow [steps 4 and 5 from above](#development) to login and create your first admin user
-
-That's it! The Docker instance will help you get up and running quickly while also standardizing the development environment across your teams.
-
-## Questions
-
-If you have any issues or questions, reach out to us on [Discord](https://discord.com/invite/payload) or start a [GitHub discussion](https://github.com/payloadcms/payload/discussions).
+Une idée, un bogue ? Ouvre une [issue](https://github.com/AlexisAnzieu/brizglass/issues) ou propose une pull request.
